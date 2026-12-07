@@ -1,40 +1,70 @@
 # cogload-chronos-htop
 
-Zero-dependency cognitive load `htop` budget profiler, chronotype & ultradian 90-minute ATP scheduler (enforcing Miller's-Law FOCUS-3 cap), 2-minute Zeigarnik microstep igniter, and Kahneman Peak-End + SQ3R archiver with a Pure Safe Rust (`#![forbid(unsafe_code)]`) worker core, 9-command CLI, and 8-tool MCP server (`protocolVersion 2026-07-28`).
+[![CI](https://github.com/skupriienko/cogload-chronos-htop/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/cogload-chronos-htop/actions/workflows/ci.yml)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
+![Safe Rust](https://img.shields.io/badge/rust-forbid(unsafe__code)-orange.svg)
+![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)
+![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-purple.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+[![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-teal.svg)](https://skupriienko.github.io/#ai-lab)
 
-## Features
+> Zero-dependency cognitive load htop profiler, chronotype ultradian 90m ATP scheduler, Zeigarnik 2-minute igniter, and Kahneman Peak-End + SQ3R archiver with Pure Safe Rust core.
 
-1. **`profile_cognitive_load`**: Computes `Duration * Complexity * CategoryWeight + SwitchResiduePenalty` load budget and detects recovery bottlenecks.
-2. **`schedule_chronos_atp`**: Aligns analytical, creative, and routine tasks to `lark` / `intermediate` / `owl` chronotypes across anabolic/catabolic ultradian 90m blocks while enforcing the Miller's-Law FOCUS-3 active-task cap.
-3. **`ignite_zeigarnik_microstep`**: Collapses choice overload into a single 2-minute Hormesis/Zeigarnik starter.
-4. **`archive_peak_end`**: Computes Kahneman Peak-End daily scores and extracts SQ3R heading skeletons from Markdown.
+## Why It Exists
 
-## CLI (9 Subcommands)
+Context switching and overloaded active-task queues silently exhaust working memory. `cogload-chronos-htop` treats human attention like a systems profiler: computing cognitive load budgets with switch-residue penalties, enforcing Miller's-Law `FOCUS-3` caps across 90-minute ultradian blocks, igniting stalled tasks with 2-minute Zeigarnik microsteps, and archiving sessions via Kahneman Peak-End + SQ3R.
+
+## First-Principles Architecture
+
+- **`engine.py` & `models.py`**:
+  - `profile_cognitive_load` — Computes `Duration * Complexity * CategoryWeight + SwitchResiduePenalty` and flags recovery bottlenecks.
+  - `schedule_chronos_atp` — Aligns tasks to `lark` / `intermediate` / `owl` chronotypes across 90m ultradian blocks while enforcing `FOCUS-3` active caps.
+  - `ignite_zeigarnik_microstep` — Breaks inertia with deterministic 2-minute entry microsteps.
+  - `archive_peak_end` & `audit_daily_plan` — Kahneman Peak-End + SQ3R session archiver and daily plan auditor.
+- **`rust_core/` & `rust/`**: `#![forbid(unsafe_code)]` Pure Safe Rust worker with pure-Python fallback parity.
+- **`cli.py` & `mcp_server.py`**: 9 CLI subcommands (`profile-load`, `schedule-atp`, `ignite-zeigarnik`, `archive-peak-end`, `audit-day`, `doctor`, `ping`, `benchmark`, `mcp`) and 8 MCP tools.
+
+## Installation
 
 ```bash
-cogload-chronos-htop profile-load tasks.json
-cogload-chronos-htop schedule-atp tasks.json --chronotype lark
-cogload-chronos-htop ignite-zeigarnik tasks.json
-cogload-chronos-htop archive-peak-end events.json
-cogload-chronos-htop audit-day plan.json
-cogload-chronos-htop doctor
-cogload-chronos-htop ping
-cogload-chronos-htop benchmark --iterations 200
-cogload-chronos-htop mcp
+pip install "git+https://github.com/skupriienko/cogload-chronos-htop.git"
+
+# Optional: build the Pure Safe Rust worker core
+cargo build --release --manifest-path rust/Cargo.toml
 ```
 
-## MCP Server (8 Tools)
+## CLI Quickstart
 
-Protocol version `2026-07-28`, stdio JSON-RPC 2.0 with a 4 MiB per-line stdin guard:
-- `cogload_profile`
-- `cogload_schedule_atp`
-- `cogload_ignite_zeigarnik`
-- `cogload_archive_peak_end`
-- `cogload_audit_day`
-- `cogload_doctor`
-- `cogload_ping`
-- `cogload_benchmark`
+```bash
+cogload-chronos-htop doctor
+cogload-chronos-htop ignite-zeigarnik --task "Write integration tests"
+cogload-chronos-htop benchmark --iterations 200
+```
+
+## Python API Quickstart
+
+```python
+from cogload_chronos_htop import ignite_zeigarnik_microstep, profile_cognitive_load
+
+step = ignite_zeigarnik_microstep("Write integration tests")
+load = profile_cognitive_load([{"name": "Refactor parser", "duration_min": 45, "complexity": 3, "category": "deep"}])
+```
+
+## MCP Server Configuration
+
+Add `cogload-chronos-htop-mcp` (`protocolVersion: 2026-07-28`) to any stdio-compatible MCP client:
+
+```json
+{
+  "mcpServers": {
+    "cogload-chronos-htop": {
+      "command": "cogload-chronos-htop-mcp",
+      "args": []
+    }
+  }
+}
+```
 
 ## License
 
-MIT License. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Released under the **MIT** License. See [`LICENSE`](LICENSE) for full terms.
