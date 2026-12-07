@@ -1,0 +1,17 @@
+[package]
+name = "cogload_chronos_core"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Pure Safe Rust core for cognitive load profiling, chronotype ultradian scheduling, Zeigarnik microstep ignition, and Peak-End SQ3R archiving."
+
+[lib]
+name = "cogload_chronos_core"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "cogload-chronos-worker"
+path = "src/main.rs"
+
+[dependencies]
