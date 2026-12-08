@@ -1,17 +1,17 @@
-"""Fuzz-style adversarial input tests for cogload-chronos-htop."""
+"""Fuzz-style adversarial input tests for cogtop."""
 from __future__ import annotations
 
 import io
 import json
 import random
 
-from cogload_chronos_htop import (
+from cogtop import (
     archive_peak_end,
     ignite_zeigarnik_microstep,
     profile_cognitive_load,
     schedule_chronos_atp,
 )
-from cogload_chronos_htop.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
+from cogtop.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
 
 
 def test_fuzz_random_inputs_parity() -> None:

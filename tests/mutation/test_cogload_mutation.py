@@ -1,7 +1,7 @@
-"""Mutation-sensitivity tests for cogload-chronos-htop."""
+"""Mutation-sensitivity tests for cogtop."""
 from __future__ import annotations
 
-from cogload_chronos_htop import profile_cognitive_load, schedule_chronos_atp
+from cogtop import profile_cognitive_load, schedule_chronos_atp
 
 
 def test_mutation_overload_and_recovery_bottleneck() -> None:

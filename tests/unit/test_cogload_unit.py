@@ -1,7 +1,7 @@
-"""Unit tests for cogload-chronos-htop."""
+"""Unit tests for cogtop."""
 from __future__ import annotations
 
-from cogload_chronos_htop import (
+from cogtop import (
     CognitiveTask,
     PeakEndEvent,
     archive_peak_end,

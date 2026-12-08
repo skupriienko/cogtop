@@ -1,4 +1,4 @@
-"""Command-line interface for cogload-chronos-htop (9 subcommands)."""
+"""Command-line interface for cogtop (9 subcommands)."""
 from __future__ import annotations
 
 import argparse
@@ -27,7 +27,7 @@ def _emit(data: Any) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="cogload-chronos-htop",
+        prog="cogtop",
         description="Cognitive load htop profiler, chronotype ultradian scheduler, Zeigarnik igniter, and Peak-End archiver.",
     )
     sub = parser.add_subparsers(dest="command", required=True)

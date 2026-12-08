@@ -1,4 +1,4 @@
-"""Zero-dependency Stdio JSON-RPC 2.0 MCP Server (protocolVersion 2026-07-28) for cogload-chronos-htop."""
+"""Zero-dependency Stdio JSON-RPC 2.0 MCP Server (protocolVersion 2026-07-28) for cogtop."""
 from __future__ import annotations
 
 import json
@@ -15,7 +15,7 @@ from .engine import (
 )
 from .rust_core import benchmark_backends, ping_raw
 
-SERVER_NAME = "cogload-chronos-htop-mcp"
+SERVER_NAME = "cogtop-mcp"
 SERVER_VERSION = "1.0.0"
 PROTOCOL_VERSION = "2026-07-28"
 MAX_STDIN_LINE_BYTES = 4_194_304

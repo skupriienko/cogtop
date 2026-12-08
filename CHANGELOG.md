@@ -1,0 +1,12 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+## [1.0.1] - 2026-12-08
+
+### Changed
+- Renamed repository, Python package, and primary CLI entrypoints from `cogload-chronos-htop` (`cogload_chronos_htop`) to `cogtop` (`cogtop`), keeping `cogload-chronos-htop` and `cogload-chronos-htop-mcp` as compatibility script aliases.
+- Updated `pyproject.toml` description and `README.md` with pain-first overview, verified quickstart, `Technical Architecture & Specialist Reference`, `When NOT to Use`, and `Maintainer` sections.
+
+### Added
+- Added runnable `examples/quickstart.py` and `docs/spec.md`.

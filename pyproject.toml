@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "cogload-chronos-htop"
-version = "1.0.0"
-description = "Zero-dependency cognitive load htop profiler, chronotype ultradian 90m ATP scheduler, Zeigarnik 2-minute igniter, and Kahneman Peak-End + SQ3R archiver with Pure Safe Rust core, CLI, and MCP server."
+name = "cogtop"
+version = "1.0.1"
+description = "Stop context-switching burnout: deterministic cognitive load htop profiler, 90m ultradian scheduler, Zeigarnik 2-minute igniter, and Peak-End archiver with Safe Rust core."
 readme = "README.md"
 authors = [
     { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -40,14 +40,16 @@ dev = [
 ]
 
 [project.scripts]
-cogload-chronos-htop = "cogload_chronos_htop.cli:main"
-cogload-chronos-htop-mcp = "cogload_chronos_htop.mcp_server:main"
+cogtop = "cogtop.cli:main"
+cogtop-mcp = "cogtop.mcp_server:main"
+cogload-chronos-htop = "cogtop.cli:main"
+cogload-chronos-htop-mcp = "cogtop.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-cogload_chronos_htop = ["py.typed"]
+cogtop = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -67,6 +69,6 @@ ignore_missing_imports = true
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/cogload-chronos-htop"
+Repository = "https://github.com/skupriienko/cogtop"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/cogload-chronos-htop/issues"
+Issues = "https://github.com/skupriienko/cogtop/issues"

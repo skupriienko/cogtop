@@ -1,4 +1,4 @@
-"""cogload-chronos-htop: Cognitive load htop profiler & chronotype ultradian scheduler."""
+"""cogtop: Cognitive load htop profiler & chronotype ultradian scheduler."""
 from __future__ import annotations
 
 from .engine import (
@@ -12,7 +12,7 @@ from .engine import (
 from .models import CognitiveTask, PeakEndEvent
 from .rust_core import benchmark_backends, ping_raw, using_rust_backend
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "CognitiveTask",

@@ -4,7 +4,7 @@ from __future__ import annotations
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from cogload_chronos_htop import (
+from cogtop import (
     archive_peak_end,
     ignite_zeigarnik_microstep,
     profile_cognitive_load,

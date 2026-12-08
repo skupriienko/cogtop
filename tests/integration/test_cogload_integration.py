@@ -6,8 +6,8 @@ import json
 import re
 from pathlib import Path
 
-from cogload_chronos_htop.cli import main as cli_main
-from cogload_chronos_htop.mcp_server import PROTOCOL_VERSION, TOOLS, run_stdio_server
+from cogtop.cli import main as cli_main
+from cogtop.mcp_server import PROTOCOL_VERSION, TOOLS, run_stdio_server
 
 
 def test_cli_commands_and_mcp_roundtrip(tmp_path: Path) -> None:

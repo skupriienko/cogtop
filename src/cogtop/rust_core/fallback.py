@@ -1,4 +1,4 @@
-"""Pure-Python fallback implementation with exact Rust parity for cogload-chronos-htop."""
+"""Pure-Python fallback implementation with exact Rust parity for cogtop."""
 from __future__ import annotations
 
 import math
