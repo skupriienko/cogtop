@@ -1,4 +1,5 @@
 """Pure-Python fallback implementation with exact Rust parity for cogtop."""
+
 from __future__ import annotations
 
 import math
@@ -219,7 +220,9 @@ def ignite_zeigarnik_microstep(tasks: Sequence[Mapping[str, Any]]) -> dict[str, 
             "collapsed_from_count": 0,
         }
     _, tid, title, first_step = candidates[0]
-    microstep = first_step if first_step else f"Open workspace and draft 2-minute skeleton for '{title}'"
+    microstep = (
+        first_step if first_step else f"Open workspace and draft 2-minute skeleton for '{title}'"
+    )
     return {
         "ok": True,
         "selected_id": tid,
@@ -241,9 +244,7 @@ def archive_peak_end(
         norm_events.append((order, idx, label, valence))
 
     norm_events.sort(key=lambda e: (e[0], e[1]))
-    peak_ev = (
-        max(norm_events, key=lambda e: (abs(e[3]), -e[0], -e[1])) if norm_events else None
-    )
+    peak_ev = max(norm_events, key=lambda e: (abs(e[3]), -e[0], -e[1])) if norm_events else None
     end_ev = norm_events[-1] if norm_events else None
     peak_end_score = (
         _round_scale((peak_ev[3] + end_ev[3]) / 2.0, 10000.0)

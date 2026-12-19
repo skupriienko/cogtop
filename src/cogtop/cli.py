@@ -1,4 +1,5 @@
 """Command-line interface for cogtop (9 subcommands)."""
+
 from __future__ import annotations
 
 import argparse
@@ -38,9 +39,13 @@ def main(argv: list[str] | None = None) -> int:
     p_load.add_argument("--switch-penalty", type=float, default=5.0)
     p_load.add_argument("--backend", choices=("auto", "rust", "python"), default="auto")
 
-    p_sched = sub.add_parser("schedule-atp", help="Schedule tasks into ultradian 90m chronotype blocks")
+    p_sched = sub.add_parser(
+        "schedule-atp", help="Schedule tasks into ultradian 90m chronotype blocks"
+    )
     p_sched.add_argument("input_json", type=Path)
-    p_sched.add_argument("--chronotype", choices=("lark", "intermediate", "owl"), default="intermediate")
+    p_sched.add_argument(
+        "--chronotype", choices=("lark", "intermediate", "owl"), default="intermediate"
+    )
     p_sched.add_argument("--active-cap", type=int, default=3)
     p_sched.add_argument("--backend", choices=("auto", "rust", "python"), default="auto")
 
@@ -48,11 +53,15 @@ def main(argv: list[str] | None = None) -> int:
     p_ig.add_argument("input_json", type=Path)
     p_ig.add_argument("--backend", choices=("auto", "rust", "python"), default="auto")
 
-    p_arch = sub.add_parser("archive-peak-end", help="Compute Kahneman Peak-End score and SQ3R skeleton")
+    p_arch = sub.add_parser(
+        "archive-peak-end", help="Compute Kahneman Peak-End score and SQ3R skeleton"
+    )
     p_arch.add_argument("input_json", type=Path)
     p_arch.add_argument("--backend", choices=("auto", "rust", "python"), default="auto")
 
-    p_day = sub.add_parser("audit-day", help="Run full cognitive load, chronotype, microstep, and peak-end audit")
+    p_day = sub.add_parser(
+        "audit-day", help="Run full cognitive load, chronotype, microstep, and peak-end audit"
+    )
     p_day.add_argument("input_json", type=Path)
     p_day.add_argument("--backend", choices=("auto", "rust", "python"), default="auto")
 
@@ -73,7 +82,10 @@ def main(argv: list[str] | None = None) -> int:
         tasks = payload.get("tasks", []) if isinstance(payload, dict) else payload
         _emit(
             profile_cognitive_load(
-                tasks, budget_limit=args.budget_limit, switch_penalty=args.switch_penalty, backend=args.backend
+                tasks,
+                budget_limit=args.budget_limit,
+                switch_penalty=args.switch_penalty,
+                backend=args.backend,
             )
         )
         return 0

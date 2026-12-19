@@ -1,4 +1,5 @@
 """Property-based tests (Hypothesis) verifying Rust/Python parity."""
+
 from __future__ import annotations
 
 from hypothesis import given, settings
@@ -17,7 +18,9 @@ from cogtop import (
         st.fixed_dictionaries(
             {
                 "id": st.sampled_from(["t1", "t2", "t3", "t4"]),
-                "duration_min": st.floats(min_value=5.0, max_value=120.0, allow_nan=False, allow_infinity=False),
+                "duration_min": st.floats(
+                    min_value=5.0, max_value=120.0, allow_nan=False, allow_infinity=False
+                ),
                 "complexity": st.integers(min_value=1, max_value=5),
                 "category": st.sampled_from(["analytical", "creative", "routine", "recovery"]),
                 "priority": st.integers(min_value=1, max_value=5),
@@ -35,10 +38,12 @@ def test_property_load_schedule_ignite_parity(
     tasks: list[dict[str, object]],
     chronotype: str,
 ) -> None:
-    assert profile_cognitive_load(tasks, backend="rust") == profile_cognitive_load(tasks, backend="python")
-    assert schedule_chronos_atp(tasks, chronotype=chronotype, backend="rust") == schedule_chronos_atp(
-        tasks, chronotype=chronotype, backend="python"
+    assert profile_cognitive_load(tasks, backend="rust") == profile_cognitive_load(
+        tasks, backend="python"
     )
+    assert schedule_chronos_atp(
+        tasks, chronotype=chronotype, backend="rust"
+    ) == schedule_chronos_atp(tasks, chronotype=chronotype, backend="python")
     assert ignite_zeigarnik_microstep(tasks, backend="rust") == ignite_zeigarnik_microstep(
         tasks, backend="python"
     )
@@ -49,7 +54,9 @@ def test_property_load_schedule_ignite_parity(
         st.fixed_dictionaries(
             {
                 "label": st.sampled_from(["a", "b", "c"]),
-                "valence": st.floats(min_value=-10.0, max_value=10.0, allow_nan=False, allow_infinity=False),
+                "valence": st.floats(
+                    min_value=-10.0, max_value=10.0, allow_nan=False, allow_infinity=False
+                ),
                 "order": st.integers(min_value=0, max_value=10),
             }
         ),

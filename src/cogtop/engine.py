@@ -1,4 +1,5 @@
 """High-level cognitive load, chronotype scheduling, Zeigarnik, and Peak-End API."""
+
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
@@ -73,7 +74,9 @@ def audit_daily_plan(
     markdown_text = str(plan.get("markdown_text", ""))
 
     load_res = profile_cognitive_load(tasks, budget_limit=budget_limit, backend=backend)
-    sched_res = schedule_chronos_atp(tasks, chronotype=chronotype, active_cap=active_cap, backend=backend)
+    sched_res = schedule_chronos_atp(
+        tasks, chronotype=chronotype, active_cap=active_cap, backend=backend
+    )
     ignite_res = ignite_zeigarnik_microstep(tasks, backend=backend)
     archive_res = archive_peak_end(events, markdown_text=markdown_text, backend=backend)
 

@@ -1,4 +1,5 @@
 """Typed data models for cogtop."""
+
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass

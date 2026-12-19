@@ -1,4 +1,5 @@
 """Rust-first dispatch layer with exact pure-Python fallback parity."""
+
 from __future__ import annotations
 
 import time
@@ -47,7 +48,9 @@ def profile_cognitive_load_raw(
     return (
         res
         if res is not None
-        else fallback.profile_cognitive_load(norm, budget_limit=budget_limit, switch_penalty=switch_penalty)
+        else fallback.profile_cognitive_load(
+            norm, budget_limit=budget_limit, switch_penalty=switch_penalty
+        )
     )
 
 

@@ -1,4 +1,5 @@
 """Unit tests for cogtop."""
+
 from __future__ import annotations
 
 from cogtop import (
@@ -22,9 +23,15 @@ def test_rust_backend_and_profile_parity() -> None:
     assert ping_res["forbid_unsafe"] is True
 
     tasks = [
-        CognitiveTask(id="t1", duration_min=60, complexity=3, category="analytical", priority=3).to_dict(),
-        CognitiveTask(id="t2", duration_min=30, complexity=2, category="recovery", priority=1).to_dict(),
-        CognitiveTask(id="t3", duration_min=30, complexity=2, category="creative", priority=2).to_dict(),
+        CognitiveTask(
+            id="t1", duration_min=60, complexity=3, category="analytical", priority=3
+        ).to_dict(),
+        CognitiveTask(
+            id="t2", duration_min=30, complexity=2, category="recovery", priority=1
+        ).to_dict(),
+        CognitiveTask(
+            id="t3", duration_min=30, complexity=2, category="creative", priority=2
+        ).to_dict(),
     ]
     r_res = profile_cognitive_load(tasks, budget_limit=100.0, backend="rust")
     p_res = profile_cognitive_load(tasks, budget_limit=100.0, backend="python")

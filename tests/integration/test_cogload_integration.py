@@ -1,4 +1,5 @@
 """Integration tests for 9-command CLI, 8-tool MCP server, 0-Cyrillic, and no-shell-eq."""
+
 from __future__ import annotations
 
 import io
@@ -16,8 +17,20 @@ def test_cli_commands_and_mcp_roundtrip(tmp_path: Path) -> None:
         json.dumps(
             {
                 "tasks": [
-                    {"id": "t1", "duration_min": 45, "complexity": 3, "category": "analytical", "priority": 3},
-                    {"id": "t2", "duration_min": 20, "complexity": 1, "category": "recovery", "priority": 1},
+                    {
+                        "id": "t1",
+                        "duration_min": 45,
+                        "complexity": 3,
+                        "category": "analytical",
+                        "priority": 3,
+                    },
+                    {
+                        "id": "t2",
+                        "duration_min": 20,
+                        "complexity": 1,
+                        "category": "recovery",
+                        "priority": 1,
+                    },
                 ]
             }
         ),
@@ -25,14 +38,27 @@ def test_cli_commands_and_mcp_roundtrip(tmp_path: Path) -> None:
     )
     events_file = tmp_path / "events.json"
     events_file.write_text(
-        json.dumps({"events": [{"label": "win", "valence": 8.0, "order": 1}], "markdown_text": "# Day\n## Goals"}),
+        json.dumps(
+            {
+                "events": [{"label": "win", "valence": 8.0, "order": 1}],
+                "markdown_text": "# Day\n## Goals",
+            }
+        ),
         encoding="utf-8",
     )
     plan_file = tmp_path / "plan.json"
     plan_file.write_text(
         json.dumps(
             {
-                "tasks": [{"id": "t1", "duration_min": 45, "complexity": 3, "category": "analytical", "priority": 3}],
+                "tasks": [
+                    {
+                        "id": "t1",
+                        "duration_min": 45,
+                        "complexity": 3,
+                        "category": "analytical",
+                        "priority": 3,
+                    }
+                ],
                 "events": [{"label": "win", "valence": 8.0, "order": 1}],
                 "chronotype": "lark",
                 "markdown_text": "# Day",

@@ -38,8 +38,20 @@ cogtop benchmark --iterations 200
 from cogtop import ignite_zeigarnik_microstep, profile_cognitive_load
 
 tasks = [
-    {"id": "t1", "title": "Refactor parser", "duration_min": 45, "complexity": 3, "category": "analytical"},
-    {"id": "t2", "title": "Triage inbox", "duration_min": 15, "complexity": 1, "category": "routine"},
+    {
+        "id": "t1",
+        "title": "Refactor parser",
+        "duration_min": 45,
+        "complexity": 3,
+        "category": "analytical",
+    },
+    {
+        "id": "t2",
+        "title": "Triage inbox",
+        "duration_min": 15,
+        "complexity": 1,
+        "category": "routine",
+    },
 ]
 load = profile_cognitive_load(tasks)
 step = ignite_zeigarnik_microstep(tasks)

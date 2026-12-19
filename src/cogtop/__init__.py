@@ -1,4 +1,5 @@
 """cogtop: Cognitive load htop profiler & chronotype ultradian scheduler."""
+
 from __future__ import annotations
 
 from .engine import (

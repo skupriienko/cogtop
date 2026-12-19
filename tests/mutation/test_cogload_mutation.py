@@ -1,4 +1,5 @@
 """Mutation-sensitivity tests for cogtop."""
+
 from __future__ import annotations
 
 from cogtop import profile_cognitive_load, schedule_chronos_atp

@@ -1,4 +1,5 @@
 """Fuzz-style adversarial input tests for cogtop."""
+
 from __future__ import annotations
 
 import io
