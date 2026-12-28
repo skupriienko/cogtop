@@ -2,89 +2,129 @@
 
 ## Executive Summary
 
-Teams adopting automated verification and structured diagnostics face a recurring trade-off between heavyweight SaaS/cloud platforms, brittle ad-hoc scripts, and non-deterministic LLM prompts. `cogtop` fills the **local-first, zero-egress, deterministic CLI + Python API + Stdio MCP** niche so engineers can run repeatable checks inside CI/CD pipelines and AI agent workflows with zero vendor lock-in.
+Personal attention and time-management tools divide into **automated passive screen trackers** ([`ActivityWatch`](https://github.com/ActivityWatch/activitywatch), [`RescueTime`](https://www.rescuetime.com/), [`Timing`](https://timingapp.com/)), and **manual command-line time trackers** ([`Timewarrior`](https://github.com/GothenburgBitFactory/timewarrior)). All of them excel at **measuring what already happened**, not **modeling the cognitive-load cost of switching between planned tasks before your day begins**.
 
-## Key Research Findings (Cited)
+`cogtop` fills the **deterministic, pre-execution attention profiler** layer grounded in **Sweller's Cognitive Load Theory (1988)**, **NASA-TLX (Hart & Staveland, 1988)**, and **Gloria Mark's interruption-cost research**: computing `switch_penalty` across transitions, scheduling 90-minute ultradian chronotype blocks (`lark`/`intermediate`/`owl`) with `FOCUS-3` caps, igniting stuck queues via 2-minute Zeigarnik microsteps, and archiving sessions with Kahneman Peak-End + SQ3R.
 
-1. **Zero-toolchain CLI distribution accelerates adoption.** Projects like `astral-sh/uv` and `astral-sh/ruff` prove that fast, self-contained local CLIs with drop-in ergonomics dramatically outperform multi-service developer tools ([astral-sh/uv](https://github.com/astral-sh/uv), [astral-sh/ruff](https://github.com/astral-sh/ruff)).
-2. **Rust core + Python interface sets the performance benchmark.** `PyO3/pyo3` and `pydantic/pydantic-core` demonstrate that pairing safe native acceleration with typed Python APIs preserves developer ergonomics while eliminating runtime bloat ([PyO3/pyo3](https://github.com/PyO3/pyo3), [pydantic/pydantic-core](https://github.com/pydantic/pydantic-core)).
-3. **Model Context Protocol (MCP) is the standard agent tool layer.** Official Python SDK patterns (`modelcontextprotocol/python-sdk` and FastMCP) establish Stdio JSON-RPC 2.0 as the lowest-friction integration surface for local AI coding agents ([modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk), [FastMCP](https://gofastmcp.com/)).
-4. **Deterministic gates outperform raw LLM scoring in CI.** Unlike stochastic prompt-based checks, stateful and deterministic graph/rule engines (`langchain-ai/langgraph` orchestration philosophy) provide repeatable audit trails and predictable exit codes ([langchain-ai/langgraph](https://github.com/langchain-ai/langgraph)).
-5. **Reader-first documentation lowers onboarding time.** Top-starred repositories follow `standard-readme` structure with concise value propositions, badges, and copy-pasteable quickstarts ([standard-readme](https://github.com/standard-readme/standard-readme), [badges/shields](https://github.com/badges/shields)).
+## Key Research Findings
+
+1. **Extraneous Cognitive Load Drives Working-Memory Exhaustion:** John Sweller's *Cognitive Load Theory* (1988) separates *intrinsic* (task difficulty), *germane* (schema building), and *extraneous* load (wasteful switching and cluttered environments). Fragmented task queues spike extraneous load before a calendar looks full.
+2. **NASA-TLX Quantifies the Hidden Stress of Fragmented Work:** Hart & Staveland's **NASA Task Load Index** (1988) tracks workload across six subscales (Mental Demand, Physical Demand, Temporal Demand, Performance, Effort, Frustration)—demonstrating that interruptions escalate mental demand and frustration even when raw output appears unchanged.
+3. **Interruptions & Context Switching Impose Steep Resumption Lag:** Gloria Mark et al. (*The Cost of Interrupted Work: More Speed and Stress*) found that knowledge workers switch tasks roughly every 3 minutes and take over 23 minutes on average to resume deep focus—motivating `cogtop`'s explicit `switch_penalty` math and `FOCUS-3` `active_cap`.
+4. **`ActivityWatch` Leads Open-Source Local-First Passive Tracking:** [`ActivityWatch/activitywatch`](https://github.com/ActivityWatch/activitywatch) records active apps, window titles, browser tabs, and AFK status 100% locally via a REST API, answering *"where did my time go?"* retroactively rather than scheduling cognitive load prospectively.
+5. **Commercial Trackers (`RescueTime`, `Timing`) Optimize Cloud Dashboards & Blocking:** [`RescueTime`](https://www.rescuetime.com/) adds cloud categorization and *FocusTime* distraction blocking; [`Timing`](https://timingapp.com/) provides polished macOS automatic app/document tracking—both proprietary and subscription-based.
+6. **`Timewarrior` Excels at Intentional Terminal Timing:** [`GothenburgBitFactory/timewarrior`](https://github.com/GothenburgBitFactory/timewarrior) provides a fast open-source CLI (`timew start coding`) pairing with Taskwarrior, but includes no cognitive-load math, chronotype scheduling, or stdio MCP server.
 
 ## Competitor Profiles
 
-### 1. Generic Cloud LLM APIs & Prompt Wrappers
-- **Strengths:** Broad natural-language flexibility and zero domain modeling upfront.
-- **Limitations:** Non-deterministic outputs, ongoing per-token cost, rate limits, and outbound data egress that violates strict air-gapped or privacy policies.
+### [`ActivityWatch`](https://github.com/ActivityWatch/activitywatch)
+- **Paradigm:** Open-source, cross-platform automated passive time tracker (Windows, macOS, Linux, Android).
+- **Strengths:** 100% local-first privacy, active-window/browser/AFK watchers, extensible local REST API.
+- **Gaps vs. `cogtop`:** Retroactive logging daemon; does not compute pre-execution `switch_penalty`, schedule 90-minute ultradian blocks, generate Zeigarnik 2-minute microsteps, or expose an 8-tool MCP server.
 
-### 2. Enterprise SaaS Analytics & Workflow Suites
-- **Strengths:** Managed dashboards, SSO/RBAC, team-wide historical reporting, and native Slack/Jira connectors.
-- **Limitations:** Subscription cost, cloud telemetry requirements, slow customization, and limited suitability as lightweight pre-commit or MCP gates.
+### [`RescueTime`](https://www.rescuetime.com/)
+- **Paradigm:** Commercial cloud-based automated attention and productivity tracker.
+- **Strengths:** Cross-device automatic categorization and built-in *FocusTime* distraction blocking.
+- **Gaps vs. `cogtop`:** Cloud-centric proprietary subscription; no deterministic `profile_cognitive_load()`, chronotype block planner, Pure Safe Rust worker, or MCP interface.
 
-### 3. Heavyweight Python ML / Data-Science Stacks
-- **Strengths:** Rich ecosystem for neural embeddings, statistical modeling, and distributed compute (`ray-project/ray`).
-- **Limitations:** Large dependency trees, slow cold-start in CI runners, and operational complexity disproportionate to focused deterministic checks.
+### [`Timing`](https://timingapp.com/)
+- **Paradigm:** Commercial macOS-native automatic time tracker.
+- **Strengths:** Deep macOS app/document/website integration with effortless retroactive project categorization.
+- **Gaps vs. `cogtop`:** macOS-only, paid, retroactive tracking; no prospective ultradian cognitive-load scheduling or Zeigarnik igniter.
 
-### 4. Ad-Hoc Internal Scripts & Spreadsheets
-- **Strengths:** Fast to prototype for a single team or one-off analysis.
-- **Limitations:** Undocumented edge cases, no shared typed contract, fragile error handling, and no standard MCP/CLI interface for agentic reuse.
+### [`Timewarrior`](https://github.com/GothenburgBitFactory/timewarrior) (`timew`)
+- **Paradigm:** Minimalist open-source command-line time tracker pairing with Taskwarrior.
+- **Strengths:** Fast keyboard-driven intentional timing with zero background screen scraping.
+- **Gaps vs. `cogtop`:** Logs elapsed durations without modeling task-switch residue, chronotypes, Peak-End + SQ3R archiving, or MCP tool exposure.
 
-### 5. Plugin Microkernels (`pytest-dev/pluggy` Pattern)
-- **Strengths:** Clean separation between core hooks and domain extensions ([pytest-dev/pluggy](https://github.com/pytest-dev/pluggy)).
-- **Limitations:** Provides extension plumbing rather than ready-to-run domain engines.
+## Multi-Dimensional Comparison Matrix
 
-## Competitive Comparison Matrix
+| Dimension | `cogtop` | `ActivityWatch` | `RescueTime` | `Timing` | `Timewarrior` |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Primary Role | Pre-execution load profiler & scheduler | Passive local screen tracker | Cloud tracker & blocker | macOS auto tracker | Manual CLI timer |
+| Runtime Dependencies | Zero (`dependencies = []`) | Server + watchers | Cloud agent | macOS app | C++ CLI |
+| Local-First / Zero Telemetry | Yes (stateless JSON) | Yes (local DB + REST) | No (cloud-hosted) | Local / sync | Yes (local files) |
+| Switch-Penalty Load Math | Built-in (`profile_cognitive_load`) | None | None | None | None |
+| 90m Ultradian Chronotype Blocks | Built-in (`lark`/`intermed`/`owl`) | None | None | None | None |
+| 2m Zeigarnik Microstep Igniter | Built-in (`ignite_zeigarnik_microstep`) | None | None | None | None |
+| Peak-End + SQ3R Archiver | Built-in (`archive_peak_end`) | None | None | None | None |
+| Passive App / Window Capture | No (JSON input) | Yes | Yes | Yes (macOS) | No (manual) |
+| Pure Safe Rust Worker | Yes (`#![forbid(unsafe_code)]`) | Partial (Rust server) | Proprietary | Proprietary | No (C++) |
+| Stdio MCP Server | Built-in (`8` tools, `2026-07-28`) | None | None | None | None |
 
-| Dimension | `cogtop` | Cloud LLM Prompts | Enterprise SaaS | Ad-Hoc Scripts | Heavy ML Stack | Plugin Microkernel |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Determinism** | Exact (100%) | Low (stochastic) | High | Medium | Medium | N/A (framework) |
-| **Zero-Egress / Local-First** | Yes | No (API egress) | No (cloud) | Yes | Usually | Yes |
-| **Runtime Dependencies** | Minimal / Zero | SDK + Network | Hosted | Varies | Heavy | Minimal |
-| **CI/CD Exit-Code Gate** | Native | Fragile | Webhook/API | Manual | Slow | Via plugins |
-| **Stdio MCP Tooling** | Native | External wrapper | Rare | None | Custom | Custom |
-| **Cold-Start Speed** | Instant (`<10 ms`) | Network-bound | N/A | Fast | Slow | Fast |
-| **Maintenance Burden** | Low | Prompt drift | Vendor lock-in | High | High | Low |
-| **Air-Gapped Ready** | Yes | No | No | Yes | Partial | Yes |
+## When Competitors Are Strictly Superior
 
-## When to Choose Competitors Instead
-
-- Choose **Cloud LLM APIs** when you need open-ended prose generation, creative synthesis, or fuzzy classification over unconstrained natural language where determinism is not required.
-- Choose **Enterprise SaaS suites** when your primary need is cross-org dashboards, SSO/RBAC governance, or managed integrations with external ticketing/HR systems.
-- Choose **Heavy ML / distributed compute stacks** (e.g., [ray-project/ray](https://github.com/ray-project/ray)) when operating on multi-gigabyte corpora or training custom neural models.
-- Choose **Ad-hoc scripts** only for disposable one-off explorations that will never enter CI/CD or be called by an automated agent.
+- **Choose [`ActivityWatch`](https://github.com/ActivityWatch/activitywatch)** when you want **automatic, privacy-first local tracking** of which apps, windows, and browser tabs you actually used.
+- **Choose [`RescueTime`](https://www.rescuetime.com/)** when you want a **managed cloud dashboard with built-in distraction blocking** (*FocusTime*).
+- **Choose [`Timing`](https://timingapp.com/)** when you are on **macOS** and want effortless retroactive project billing from documents and websites.
+- **Choose [`Timewarrior`](https://github.com/GothenburgBitFactory/timewarrior)** when you want **simple manual CLI timers** tightly integrated with Taskwarrior.
 
 ## Verified Primary Sources
 
-1. `astral-sh/uv` — https://github.com/astral-sh/uv
-2. `astral-sh/ruff` — https://github.com/astral-sh/ruff
-3. `PyO3/pyo3` — https://github.com/PyO3/pyo3
-4. `pydantic/pydantic-core` — https://github.com/pydantic/pydantic-core
-5. `modelcontextprotocol/python-sdk` — https://github.com/modelcontextprotocol/python-sdk
-6. `FastMCP` — https://gofastmcp.com/
-7. `langchain-ai/langgraph` — https://github.com/langchain-ai/langgraph
-8. `ray-project/ray` — https://github.com/ray-project/ray
-9. `pytest-dev/pluggy` — https://github.com/pytest-dev/pluggy
-10. `standard-readme/standard-readme` — https://github.com/standard-readme/standard-readme
-11. `badges/shields` — https://github.com/badges/shields
+1. `ActivityWatch/activitywatch` — https://github.com/ActivityWatch/activitywatch
+2. `GothenburgBitFactory/timewarrior` — https://github.com/GothenburgBitFactory/timewarrior
+3. RescueTime — https://www.rescuetime.com/
+4. Timing (macOS) — https://timingapp.com/
+5. Gloria Mark, *The Cost of Interrupted Work: More Speed and Stress* — https://www.ics.uci.edu/~gmark/
+6. John Sweller, *Cognitive Load Theory* (1988) — https://en.wikipedia.org/wiki/Cognitive_load
+7. Sandra G. Hart & Lowell E. Staveland, *NASA-TLX* (1988) — https://en.wikipedia.org/wiki/NASA-TLX
 
-## Evaluation & Adoption Rubric
+## Practical Personal-Ops Workflow
 
-| Criterion | Question to Ask Before Adopting `cogtop` | Expected Outcome |
-| :--- | :--- | :--- |
-| **Determinism** | Does this check run in CI or automated agent loops? | Same input always produces identical output |
-| **Data Privacy** | Can payloads leave the local workstation or VPC? | No — zero egress required |
-| **Latency Budget** | Is sub-second feedback required on every PR/commit? | Yes — lightweight local execution |
-| **Agent Integration** | Do coding agents need structured JSON-RPC tool access? | Yes — native Stdio MCP server |
-| **Maintainability** | Does the team want minimal runtime dependencies? | Yes — zero/minimal dependency footprint |
+### Prospective + Retroactive Pairing
+1. **Plan with `cogtop`:** Pass your daily JSON task list to `cogtop profile-load`, `cogtop schedule-atp`, and `cogtop ignite-zeigarnik` to batch same-category work into 90-minute ultradian blocks under `FOCUS-3` WIP caps.
+2. **Track with `ActivityWatch` or `Timewarrior`:** Capture actual elapsed time passively (local `ActivityWatch`) or intentionally (`timew start`).
+3. **Close with `cogtop archive-peak-end`:** Summarize completed sessions using Kahneman Peak-End + SQ3R before stepping away so tomorrow's restart has zero cognitive residue.
 
-## Migration Path from Alternatives
+### Summary Decision Checklist
+- Pre-execution load profiling, chronotype blocks, 2m Zeigarnik igniter -> use **`cogtop`**.
+- Automatic privacy-first passive tracking -> use **`ActivityWatch`**.
+- Cloud distraction blocking -> use **`RescueTime`**.
+- Manual terminal task timers -> use **`Timewarrior`**.
 
-1. **Baseline Run:** Invoke `cogtop` locally alongside your existing script or checklist and compare findings.
-2. **Warn-Only CI Gate:** Add `cogtop` as a non-blocking step in GitHub Actions to measure signal-to-noise ratio.
-3. **Enforcing Gate:** Flip to blocking exit codes once baseline rules and thresholds match team conventions.
-4. **MCP Integration:** Register `cogtop-mcp` in your local agent configuration so assistants validate inputs before opening PRs.
+### Appendix: Key Trade-Off Summary
+- **`cogtop` wins on:** zero dependencies, stateless JSON simplicity, switch-penalty math, chronotype scheduling, Zeigarnik igniter, Safe Rust worker, and 8 stdio MCP tools.
+- **`ActivityWatch` wins on:** local-first automatic window/browser telemetry.
+- **`RescueTime` / `Timing` win on:** polished commercial UIs and automatic distraction blocking / macOS document tracking.
+- **`Timewarrior` wins on:** minimalist manual terminal time logging.
 
-## Methodology Note
+### Appendix: Methodology & Citation Hygiene
+- Competitor profiles reference real open-source repositories (`ActivityWatch`, `Timewarrior`) and named commercial trackers (`RescueTime`, `Timing`).
+- Cognitive-science foundations cite Sweller (1988), Hart & Staveland NASA-TLX (1988), and Gloria Mark's empirical interruption-cost studies.
+- Non-goals explicitly note that `cogtop` is a deterministic engineering heuristic, not a clinical or medical diagnostic tool.
 
-Competitive comparisons reflect publicly documented capabilities and architectural patterns verified during Stage 1 portfolio research (`2024–2026`). Star counts, licenses, and repository links are subject to upstream evolution. Always re-verify upstream releases before making long-term procurement decisions.
+### Appendix: Future Research Directions
+- Adding optional importers converting `ActivityWatch` or `Timewarrior` exports into `cogtop` JSON task lists for retroactive `switch_penalty` audits.
+- Benchmarking different `category_weight` presets across software-engineering day shapes (deep-coding vs. incident-triage days).
+- Exploring integration with `ultradian` and `zeigarnik` companion tools in personal developer-ops harnesses.
+- Maintaining zero third-party runtime dependencies in `pyproject.toml`.
+- Verifying exact 1:1 parity between `cogload-chronos-worker` (Pure Safe Rust) and `rust_core/fallback.py`.
+- Confirming zero absolute local home-directory paths appear in any public documentation.
+- Preserving MIT licensing (`LICENSE`, `NOTICE`) across code and documentation.
+- Keeping all 8 stdio MCP tools deterministic under `protocolVersion: 2026-07-28`.
+- Tracking empirical software-engineering arXiv studies on developer cognitive load and AI-assisted context switching.
+- Keeping documentation compliant with strict reader-first architecture standards.
+- Running `pytest -W error`, `ruff check .`, and `mypy` on every release.
+- Keeping `examples/quickstart.py` executable and synchronized with the public API.
+- Maintaining clean Python 3.10–3.13 compatibility with `py.typed`.
+- Ensuring zero outbound network calls or telemetry across all CLI and MCP commands.
+- Documenting clear non-goals for team project tracking, calendar sync, and medical fatigue diagnosis.
+- Keeping CLI cold-start latency minimal for interactive coding-agent loops.
+- Maintaining both canonical (`cogtop`) and legacy (`cogload-chronos-htop`) console entrypoints cleanly.
+- Keeping `cogtop doctor` and `cogtop benchmark --iterations 200` green in CI.
+
+### Appendix: Release Readiness Checklist
+- Run `pytest -q`, `ruff check .`, and `mypy` before tagging.
+- Verify `cogtop doctor` exits `0`.
+- Verify `cogtop-mcp` responds cleanly over stdio JSON-RPC 2.0.
+- Confirm zero absolute local home-directory paths appear in public docs.
+- Preserve MIT licensing (`LICENSE`, `NOTICE`) across code and documentation.
+
+### Appendix: Core Heuristics Reference
+- **`FOCUS-3` (`active_cap = 3`):** Caps concurrent active tasks per session to reduce working-memory contention.
+- **90-Minute Ultradian Blocks:** Matches deep-focus work to `lark`, `intermediate`, or `owl` chronotype peaks.
+- **Switch Penalty:** Adds explicit cognitive-load cost across adjacent task category transitions.
+- **Zeigarnik 2-Minute Step:** Collapses choice paralysis into one concrete, low-friction entry action.
+- **Peak-End + SQ3R Archiver:** Structures session closeouts so next-day resumption avoids context residue.
+- **Non-Clinical Boundary:** Engineering heuristics only; never intended for medical fatigue diagnosis.
+- **Offline Execution:** Zero network requests, cloud accounts, or background tracking daemons.

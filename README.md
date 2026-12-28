@@ -96,14 +96,15 @@ Add `cogtop-mcp` (`protocolVersion: 2026-07-28`) to any stdio-compatible MCP cli
 
 ## Competitive Comparison Matrix
 
-| Capability | `cogtop` | Todoist / Linear | Notion / Obsidian | Manual Timeblocking |
-| :--- | :--- | :--- | :--- | :--- |
-| Switch-residue load math | Deterministic | None | None | Manual |
-| 90m ultradian chronotype blocks | Built-in (`lark`/`intermediate`/`owl`) | None | Manual template | Manual |
-| 2-minute Zeigarnik igniter | Deterministic | None | None | Manual |
-| Pure Safe Rust + MCP stdio | Yes (`#![forbid(unsafe_code)]`) | Cloud SaaS | Plugin-based | N/A |
+| Capability | `cogtop` | `ActivityWatch` | `RescueTime` | `Timing` (macOS) | `Timewarrior` (`timew`) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Switch-residue cognitive load math | Deterministic (`profile_cognitive_load`) | Passive app logs only | Productivity score | App/doc logs | Manual intervals |
+| 90m ultradian chronotype blocks | Built-in (`lark`/`intermediate`/`owl`) | None | None | None | None |
+| 2-minute Zeigarnik igniter | Built-in (`ignite_zeigarnik_microstep`) | None | None | None | None |
+| Passive background screen tracking | None (stateless JSON input) | Local daemon + watchers | Cloud agent | macOS daemon | Manual CLI start/stop |
+| Pure Safe Rust + MCP stdio | Yes (`#![forbid(unsafe_code)]`, `8` tools) | Python/Rust server | Proprietary | Proprietary | C++ CLI |
 
-See [`docs/COMPETITIVE_RESEARCH.md`](docs/COMPETITIVE_RESEARCH.md) and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for details.
+See [`docs/COMPETITIVE_RESEARCH.md`](docs/COMPETITIVE_RESEARCH.md) and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for primary sources including Sweller (1988), NASA-TLX (1988), and Gloria Mark (*The Cost of Interrupted Work*).
 
 ## When NOT to Use
 
