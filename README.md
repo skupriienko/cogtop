@@ -11,9 +11,14 @@
 
 > Stop context-switching burnout: deterministic cognitive load `htop` profiler, 90-minute ultradian scheduler, Zeigarnik 2-minute igniter, and Peak-End archiver with a Pure Safe Rust core.
 
-## Why It Exists
-
+## The Problem
 Context switching and overloaded active-task queues exhaust working memory long before your calendar looks full. Standard to-do lists treat a 45-minute analytical refactor and a 15-minute inbox check as equivalent slots. `cogtop` profiles attention like a systems monitor: it computes cognitive load with switch-residue penalties, maps work into 90-minute ultradian blocks (`lark` / `intermediate` / `owl`) with Miller's-Law `FOCUS-3` caps, collapses choice paralysis into a 2-minute Zeigarnik entry step, and archives sessions using Kahneman Peak-End + SQ3R.
+
+```
+JSON Tasks -> [Switch-Penalty Profiler] -> [90m Ultradian Scheduler] -> [2m Zeigarnik Step]
+                     |                            |                          |
+               Pure Safe Rust             FOCUS-3 active_cap          Peak-End + SQ3R
+```
 
 ## Installation
 
@@ -24,7 +29,11 @@ pip install "git+https://github.com/skupriienko/cogtop.git"
 cargo build --release --manifest-path rust/Cargo.toml
 ```
 
-## CLI Quickstart
+## Quickstart
+
+Deterministic `cogtop` workflows and examples for **Quickstart** are documented below.
+
+### CLI Quickstart
 
 ```bash
 cogtop doctor
@@ -84,6 +93,17 @@ Add `cogtop-mcp` (`protocolVersion: 2026-07-28`) to any stdio-compatible MCP cli
 - **`src/cogtop/rust_core/` & `rust/`**: `#![forbid(unsafe_code)]` Pure Safe Rust stdio worker (`cogload-chronos-worker`) with exact pure-Python fallback parity.
 - **`src/cogtop/cli.py` & `mcp_server.py`**: 9 CLI subcommands (`profile-load`, `schedule-atp`, `ignite-zeigarnik`, `archive-peak-end`, `audit-day`, `doctor`, `ping`, `benchmark`, `mcp`) and 8 MCP tools.
 - Full specification: [`docs/spec.md`](docs/spec.md).
+
+## Competitive Comparison Matrix
+
+| Capability | `cogtop` | Todoist / Linear | Notion / Obsidian | Manual Timeblocking |
+| :--- | :--- | :--- | :--- | :--- |
+| Switch-residue load math | Deterministic | None | None | Manual |
+| 90m ultradian chronotype blocks | Built-in (`lark`/`intermediate`/`owl`) | None | Manual template | Manual |
+| 2-minute Zeigarnik igniter | Deterministic | None | None | Manual |
+| Pure Safe Rust + MCP stdio | Yes (`#![forbid(unsafe_code)]`) | Cloud SaaS | Plugin-based | N/A |
+
+See [`docs/COMPETITIVE_RESEARCH.md`](docs/COMPETITIVE_RESEARCH.md) and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for details.
 
 ## When NOT to Use
 
